@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://djmk7wlv4mf5h"]
+
+[ext_resource type="Script" path="res://scenes/game/game.gd" id="1_game"]
+[ext_resource type="PackedScene" uid="uid://cd5t3xkv1qqer" path="res://scenes/game/game_board.tscn" id="1_gameboard"]
+[ext_resource type="PackedScene" uid="uid://dvwx4r2kqlgqe" path="res://scenes/ui/hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" uid="uid://bqyfm7jw4mrck" path="res://scenes/ui/touch_controls.tscn" id="3_touchcontrols"]
+[ext_resource type="Script" path="res://scripts/systems/level_riser.gd" id="4_levelriser"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1080.0
+offset_bottom = 1920.0
+color = Color(0.05, 0.05, 0.1, 1)
+
+[node name="GameBoard" parent="." instance=ExtResource("1_gameboard")]
+position = Vector2(220, 320)
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="TouchControls" parent="." instance=ExtResource("3_touchcontrols")]
+
+[node name="LevelRiser" type="Node" parent="."]
+script = ExtResource("4_levelriser")
